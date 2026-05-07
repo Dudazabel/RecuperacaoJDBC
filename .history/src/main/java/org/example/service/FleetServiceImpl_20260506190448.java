@@ -1,0 +1,54 @@
+package org.example.service;
+
+import java.sql.SQLException;
+import java.util.List;
+
+import org.example.model.Alocacao;
+import org.example.model.Incidente;
+import org.example.model.Motorista;
+import org.example.model.RelatorioIncidente;
+import org.example.model.Veiculo;
+import org.example.repository.FleetRepository;
+
+public class FleetServiceImpl implements FleetService {
+
+    FleetRepository repository = new FleetRepository();
+
+    @Override
+    public Incidente registrarIncidente(Incidente incidente) throws SQLException {
+        Boolean alocacaoExiste = repository.existeAlocacao(incidente.getAlocacao_id());
+
+        if(!alocacaoExiste){
+            throw new RuntimeException("Alocação não encontrada ou inválida");
+        }
+
+        if(incidente.getGravidade())
+        
+        return repository.registrarIncidente(incidente);
+    }
+
+    @Override
+    public Alocacao atualizarAlocacao(Alocacao alocacao) throws SQLException {
+        return null;
+    }
+
+    @Override
+    public void excluirMotorista(Integer id) throws SQLException {
+
+    }
+
+    @Override
+    public List<RelatorioIncidente> relatorioIncidentes() throws SQLException {
+        return List.of();
+    }
+
+    @Override
+    public List<Veiculo> buscarVeiculosPorIds(List<Integer> ids) throws SQLException {
+        return List.of();
+    }
+
+    @Override
+    public List<Motorista> buscarMotoristasPorNome(String nome) throws SQLException {
+        return List.of();
+    }
+}

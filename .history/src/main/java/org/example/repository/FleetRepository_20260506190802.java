@@ -1,0 +1,58 @@
+package org.example.repository;
+
+import java.sql.Connection;
+import java.sql.Date;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import org.example.connection.ConnectionFactory;
+import org.example.model.Alocacao;
+import org.example.model.Incidente;
+
+public class FleetRepository {
+
+    public Incidente registrarIncidente(Incidente incidente) throws SQLException{
+        String query = "INSERT INTO Incidente(alocacao_id, descricao, gravidade, data_incidente) VALUES (?,?,?,?)";
+
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(query)){
+
+                stmt.setInt(1, incidente.getAlocacao_id());
+                stmt.setString(2, incidente.getDescricao());
+                stmt.setString(3, incidente.getGravidade());
+                stmt.setDate(4, Date.valueOf(incidente.getData_incidente()));
+                stmt.executeUpdate();
+        }
+
+        return incidente;
+    }
+
+    public Alocacao existeAlocacao(int id) throws SQLException{
+        String query = "SELECT id, motorista_id, veiculo_id, data_inicio, data_fim FROM Alocacao WHERE id = ?";
+        
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(query)){
+
+                ResultSet rs = stmt.executeQuery();
+
+                if(rs.next()){
+                    int idAlocacao = rs.getInt("id");
+                    int idMoto = rs.getInt("id");
+                    int idAlocacao = rs.getInt("id");
+                }
+        }
+    }
+
+    public void alterarStatusVeiculo(int id) throws SQLException{
+        String query = "UPDATE Veiculo SET status = 'MANUTENCAO' WHERE id = ?";
+
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(query)){
+
+                stmt.setInt(1, id);
+                stmt.executeUpdate();
+            }
+    }
+
+}
